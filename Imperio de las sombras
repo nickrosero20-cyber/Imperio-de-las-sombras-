@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>✨ Harem Fantasy RPG | v11.2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        principal: '#7B2CBF',
+                        oro: '#F59E0B',
+                        plata: '#94A3B8',
+                        oscuro: '#1A103D',
+                        magia: '#8B5CF6',
+                        fuego: '#EF4444',
+                        agua: '#0EA5E9',
+                        dragon: '#22C55E',
+                        dios: '#FBBF24',
+                        absoluto: '#EC4899',
+                        desastre: '#DC2626',
+                        sangre: '#B91C1C',
+                        luz: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        elegante: ['"Playfair Display"', 'serif'],
+                        moderna: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap');
+        @layer utilities {
+            .sombra-suave { box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+            .sombra-elegante { box-shadow: 0 8px 32px rgba(123, 44, 191, 0.35); }
+            .sombra-texto { text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+            .grad-principal { background: linear-gradient(135deg, #7B2CBF 0%, #9D4EDD 100%); }
+            .grad-oro { background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%); }
+            .grad-dios { background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); }
+            .grad-dragon { background: linear-gradient(135deg, #22C55E 0%, #15803D 100%); }
+            .grad-absoluto { background: linear-gradient(135deg, #EC4899 0%, #BE185D 100%); }
+            .grad-desastre { background: linear-gradient(135deg, #DC2626 0%, #7F1D1D 100%); }
+            .grad-sangre { background: linear-gradient(135deg, #B91C1C 0%, #EF4444 100%); }
+            .grad-magia { background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%); }
+            .grad-agua { background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%); }
+            .borde-elegante { border: 2px solid rgba(255,255,255,0.18); }
+            .scroll-oculto { -ms-overflow-style: none; scrollbar-width: none; }
+            .scroll-oculto::-webkit-scrollbar { display: none; }
+            .brillo { animation: brillo 2.5s infinite ease-in-out; }
+            .pulsar { animation: pulsar 1.8s infinite ease-in-out; }
+            .sacudir { animation: sacudir 0.4s; }
+            .aparecer { animation: aparecer 0.5s ease-out; }
+            @keyframes brillo { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+            @keyframes pulsar { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+            @keyframes sacudir { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+            @keyframes aparecer { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+            .barra { height: 8px; border-radius: 4px; overflow: hidden; }
+            .version { background: rgba(139, 92, 246, 0.2); border: 1px solid #8B5CF6; color: #C4B5FD; }
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { overflow:hidden; background: linear-gradient(135deg, #1A103D 0%, #240046 50%, #3C096C 100%); font-family:'Inter', sans-serif; color:white; }
+        .fondo-ciudad { background: linear-gradient(rgba(26, 16, 61, 0.8), rgba(60, 9, 108, 0.85)), url('https://picsum.photos/id/1048/1600/900'); background-size:cover; background-position:center; }
+        .tarjeta { transition: all 0.3s cubic-bezier(.4,0,.2,1); cursor:pointer; }
+        .tarjeta:hover { transform: translateY(-8px) scale(1.02); }
+        .modal { backdrop-filter: blur(12px); }
+        .notificacion { animation: notificacion 3.5s ease forwards; }
+        @keyframes notificacion { 0% { transform: translateY(-100px); opacity:0; } 15%,85% { transform: translateY(0); opacity:1; } 100% { transform: translateY(-100px); opacity:0; } }
+    </style>
+</head>
+<body>
+
+    <!-- SISTEMA DE NOTIFICACIONES -->
+    <div id="notificaciones" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] space-y-2"></div>
+
+    <!-- PANTALLA: CIUDAD PRINCIPAL -->
+    <div id="pantallaCiudad" class="w-screen h-screen fondo-ciudad relative aparecer">
+        <div class="absolute top-0 left-0 right-0 p-3 sm:p-4 flex justify-between items-center z-20">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 border-oro overflow-hidden sombra-suave brillo">
+                    <img src="https://picsum.photos/id/1012/200/200" class="w-full h-full object-cover" alt="Perfil">
+                </div>
+                <div>
+                    <p class="text-xs sm:text-sm text-plata">Nv <span id="nivelUsuario">47</span> • 👑 Noble IV</p>
+                    <p class="font-elegante font-bold text-base sm:text-lg" id="nombreJugador">Serafall Oscuro</p>
+                    <div class="barra w-20 sm:w-28 bg-plata/30 mt-1"><div id="barraExp" class="h-full grad-oro w-[78%]"></div></div>
+                </div>
+            </div>
+            <div class="flex gap-2 sm:gap-4">
+                <div class="flex items-center gap-1 sm:gap-2 bg-oscuro/70 px-2 sm:px-3 py-1.5 rounded-full borde-elegante">
+                    <i class="fa fa-coins text-oro"></i><span id="oroUsuario" class="text-xs sm:text-sm">161.2M</span>
+                </div>
+                <div class="flex items-center gap-1 sm:gap-2 bg-oscuro/70 px-2 sm:px-3 py-1.5 rounded-full borde-elegante">
+                    <i class="fa fa-gem text-magia"></i><span id="gemasUsuario" class="text-xs sm:text-sm">63.2K</span>
+                </div>
+                <button onclick="abrirCanje()" class="version px-2 py-1 rounded-full text-[10px] sm:text-xs font-bold">v11.2</button>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 pt-24 pb-24">
+            <div class="text-center mb-6 sm:mb-10">
+                <h1 class="text-[clamp(1.8rem,7vw,4.5rem)] font-elegante font-black text-white sombra-texto tracking-wide">HAREM FANTASY</h1>
+                <p class="text-magia/90 text-sm sm:text-base font-medium mt-1">⚔️ RPG ESTRATÉGICO • ACTUALIZACIÓN 11.2 ⚔️</p>
+            </div>
+            
+            <div class="grid grid-cols-3 md:grid-cols-4 gap-3 sm:gap-5 max-w-3xl w-full">
+                <button onclick="cambiarPantalla('personajes')" class="aspect-square rounded-2xl grad-principal sombra-elegante flex flex-col items-center justify-center gap-1 hover:scale-105 transition brillo">
+                    <i class="fa fa-users text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">HÉROES</span>
+                </button>
+                <button onclick="cambiarPantalla('invocar')" class="aspect-square rounded-2xl grad-dios sombra-elegante flex flex-col items-center justify-center gap-1 hover:scale-105 transition pulsar text-black">
+                    <i class="fa fa-magic text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-bold">INVOCAR</span>
+                </button>
+                <button onclick="cambiarPantalla('aventura')" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-crosshairs text-fuego text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">AVENTURA</span>
+                </button>
+                <button onclick="cambiarPantalla('tienda')" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-shopping-cart text-oro text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">TIENDA</span>
+                </button>
+                <button onclick="cambiarPantalla('mascotas')" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-paw text-dragon text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">MASCOTAS</span>
+                </button>
+                <button onclick="cambiarPantalla('gremio')" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-building text-agua text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">GREMIO</span>
+                </button>
+                <button onclick="cambiarPantalla('misiones')" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-tasks text-absoluto text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">MISIONES</span>
+                </button>
+                <button onclick="guardarJuego(true)" class="aspect-square rounded-2xl bg-oscuro/70 borde-elegante sombra-suave flex flex-col items-center justify-center gap-1 hover:scale-105 transition">
+                    <i class="fa fa-save text-plata text-xl sm:text-3xl"></i><span class="text-[10px] sm:text-sm font-semibold">GUARDAR</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 p-3 sm:p-4 flex justify-center gap-4 sm:gap-8 z-20 bg-gradient-to-t from-oscuro/95 via-oscuro/70 to-transparent">
+            <button class="text-magia font-bold border-b-2 border-magia pb-1">Ciudad</button>
+            <button onclick="cambiarPantalla('personajes')" class="text-plata hover:text-white transition">Héroes</button>
+            <button onclick="cambiarPantalla('aventura')" class="text-plata hover:text-white transition">Aventura</button>
+            <button onclick="cambiarPantalla('tienda')" class="text-plata hover:text-white transition">Tienda</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA: HÉROES -->
+    <div id="pantallaPersonajes" class="w-screen h-screen bg-gradient-to-b from-oscuro to-[#240046] hidden overflow-y-auto scroll-oculto p-4 aparecer">
+        <div class="flex justify-between items-center mb-6 sticky top-0 bg-oscuro/95 z-10 py-3 -mx-4 px-4 backdrop-blur">
+            <h2 class="text-xl sm:text-2xl font-elegante font-bold">👥 Mis Héroes <span class="text-sm text-plata font-normal">(<span id="totalHeroes">0</span>)</span></h2>
+            <button onclick="cambiarPantalla('ciudad')" class="text-plata hover:text-white"><i class="fa fa-arrow-left text-xl"></i></button>
+        </div>
+        <div class="flex gap-2 mb-6 overflow-x-auto scroll-oculto pb-2">
+            <button class="filtro-btn px-4 py-2 rounded-full grad-principal text-sm whitespace-nowrap" data-filtro="todos">Todos</button>
+            <button class="filtro-btn px-4 py-2 rounded-full bg-oscuro/70 borde-elegante text-plata text-sm whitespace-nowrap" data-filtro="Dios">Dios</button>
+            <button class="filtro-btn px-4 py-2 rounded-full bg-oscuro/70 borde-elegante text-plata text-sm whitespace-nowrap" data-filtro="Dragón">Dragón</button>
+            <button class="filtro-btn px-4 py-2 rounded-full bg-oscuro/70 borde-elegante text-plata text-sm whitespace-nowrap" data-filtro="Mente">Mente</button>
+            <button class="filtro-btn px-4 py-2 rounded-full bg-oscuro/70 borde-elegante text-plata text-sm whitespace-nowrap" data-filtro="Absoluto">Absoluto</button>
+            <button class="filtro-btn px-4 py-2 rounded-full bg-oscuro/70 borde-elegante text-plata text-sm whitespace-nowrap" data-filtro="Desastre">Desastre</button>
+        </div>
+        <div id="listaPersonajes" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+    </div>
+
+    <!-- PANTALLA: INVOCAR -->
+    <div id="pantallaInvocar" class="w-screen h-screen bg-gradient-to-b from-oscuro to-[#3C096C] hidden flex flex-col items-center justify-center p-4 sm:p-6 relative overflow-y-auto scroll-oculto aparecer">
+        <button onclick="cambiarPantalla('ciudad')" class="absolute top-4 left-4 text-plata hover:text-white z-10"><i class="fa fa-arrow-left text-xl"></i></button>
+        <h2 class="text-3xl sm:text-4xl font-elegante font-black text-dios mb-2 brillo text-center sombra-texto">✨ INVOCACIÓN SAGRADA ✨</h2>
+        <p class="text-plata mb-8 text-center">¡Obtén héroes legendarios para tu equipo!</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-3xl mb-8">
+            <div class="bg-oscuro/70 borde-elegante rounded-3xl p-6 sombra-elegante text-center hover:scale-[1.02] transition">
+                <i class="fa fa-star-half-o text-plata text-6xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2">Estándar</h3>
+                <div class="text-xs sm:text-sm text-plata mb-5 space-y-1">
+                    <p>⚪ Común 70% &nbsp; 🔵 Raro 25%</p>
+                    <p>🟣 Épico 5%</p>
+                </div>
+                <button onclick="invocar('normal')" class="w-full bg-plata/20 hover:bg-plata/40 rounded-2xl py-3 font-semibold transition">
+                    🔮 x1 (300 <i class="fa fa-coins text-oro"></i>)
+                </button>
+            </div>
+            <div class="bg-oscuro/70 borde-elegante rounded-3xl p-6 sombra-elegante text-center brillo border-2 border-dios/60 hover:scale-[1.02] transition">
+                <i class="fa fa-gem text-dios text-6xl mb-4"></i>
+                <h3 class="text-2xl font-bold mb-2 text-dios">PREMIUM ✦</h3>
+                <div class="text-xs sm:text-sm text-plata mb-5 space-y-1">
+                    <p>🟣 Épico 40% &nbsp; 🟡 Legendario 35%</p>
+                    <p>👑 <span class="text-dios font-bold">DIOS 25%</span></p>
+                </div>
+                <button onclick="invocar('premium')" class="w-full grad-dios hover:scale-105 rounded-2xl py-3 font-bold text-black transition">
+                    ✨ x1 (300 <i class="fa fa-gem text-oscuro"></i>)
+                </button>
+            </div>
+        </div>
+
+        <div id="resultadoInvocacion" class="hidden fixed inset-0 modal bg-black/80 flex items-center justify-center z-50 p-4">
+            <div class="bg-oscuro/95 borde-elegante rounded-3xl p-8 text-center max-w-sm w-full sombra-elegante aparecer">
+                <h3 id="tituloResultado" class="text-3xl font-black mb-4"></h3>
+                <div id="imgResultado" class="w-36 h-36 rounded-full mx-auto mb-4 border-4 overflow-hidden brillo"></div>
+                <p id="nombreResultado" class="text-2xl font-bold mb-1"></p>
+                <p id="tipoResultado" class="text-sm text-plata mb-2"></p>
+                <div id="estrellasResultado" class="flex justify-center gap-1 mb-6 text-xl"></div>
+                <button onclick="cerrarInvocacion()" class="w-full grad-principal py-3 rounded-xl font-semibold text-lg">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA: AVENTURA / COMBATE -->
+    <div id="pantallaAventura" class="w-screen h-screen bg-gradient-to-b from-[#0F0529] to-oscuro hidden relative aparecer">
+        <div class="absolute top-0 left-0 right-0 p-3 sm:p-4 flex justify-between items-center z-20 bg-oscuro/80 backdrop-blur">
+            <h2 class="text-base sm:text-xl font-elegante font-bold">📖 Cap <span id="capActual">12</span> • Etapa <span id="etapaActual">117</span></h2>
+            <button onclick="cambiarPantalla('ciudad')" class="text-plata hover:text-white"><i class="fa fa-arrow-left text-xl"></i></button>
+        </div>
+
+        <div id="zonaCombate" class="absolute inset-0 flex flex-col items-center justify-center px-4 pt-20 pb-40">
+            <!-- ENEMIGO -->
+            <div class="mb-auto mt-8 text-center">
+                <div id="enemigo" class="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-sangre/30 border-4 border-sangre overflow-hidden sombra-elegante mx-auto brillo">
+                    <img id="imgEnemigo" src="https://picsum.photos/id/1070/400/400" class="w-full h-full object-cover" alt="Enemigo">
+                </div>
+                <h3 id="nombreEnemigo" class="text-lg sm:text-2xl font-bold mt-3">👹 Jefe Carmesí</h3>
+                <div class="barra w-48 sm:w-72 bg-plata/30 mt-2 mx-auto border border-white/20">
+                    <div id="vidaEnemigo" class="h-full grad-sangre w-full transition-all duration-300"></div>
+                </div>
+                <p class="text-xs sm:text-sm text-plata mt-1">❤️ <span id="txtVidaEnemigo">10,000</span> / <span id="txtMaxEnemigo">10,000</span></p>
+            </div>
+
+            <!-- LOG COMBATE -->
+            <div id="logCombate" class="my-4 h-20 sm:h-24 w-full max-w-md overflow-y-auto scroll-oculto text-center text-sm space-y-1 px-2"></div>
+
+            <!-- TU EQUIPO -->
+            <div id="equipoCombate" class="flex gap-2 sm:gap-4 mb-6 flex-wrap justify-center max-w-full"></div>
+
+            <!-- BOTONES -->
+            <div class="flex gap-3 sm:gap-5 flex-wrap justify-center w-full max-w-md">
+                <button id="btnAtacar" onclick="atacar()" class="flex-1 grad-sangre py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-xl sombra-elegante hover:scale-105 transition pulsar">
+                    ⚔️ ATACAR
+                </button>
+                <button id="btnHabilidad" onclick="lanzarHabilidad()" class="flex-1 grad-magia py-3 sm:py-4 rounded-2xl font-bold text-base sm:text-xl sombra-elegante hover:scale-105 transition">
+                    ✨ HABILIDAD
+                </button>
+            </div>
+        </div>
+
+        <!-- FIN DE COMBATE -->
+        <div id="finCombate" class="hidden fixed inset-0 modal bg-black/85 flex items-center justify-center z-50 p-4">
+            <div class="bg-oscuro/95 borde-elegante rounded-3xl p-8 text-center max-w-md w-full sombra-elegante aparecer">
+                <h3 id="resultadoCombate" class="text-4xl sm:text-5xl font-black mb-4 brillo"></h3>
+                <div id="recompensasCombate" class="text-lg mb-6 space-y-1"></div>
+                <button onclick="nuevaBatalla()" class="w-full grad-principal py-3 rounded-xl font-bold text-lg">⚔️ Siguiente Batalla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA: TIENDA -->
+    <div id="pantallaTienda" class="w-screen h-screen bg-gradient-to-b from-oscuro to-[#240046] hidden overflow-y-auto scroll-oculto p-4 aparecer">
+        <div class="flex justify-between items-center mb-6 sticky top-0 bg-oscuro/95 z-10 py-3 -mx-4 px-4 backdrop-blur">
+            <h2 class="text-xl sm:text-2xl font-elegante font-bold">🛒 Tienda Real</h2>
+            <button onclick="cambiarPantalla('ciudad')" class="text-plata hover:text-white"><i class="fa fa-arrow-left text-xl"></i></button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="bg-oscuro/70 borde-elegante rounded-2xl p-5 sombra-suave tarjeta">
+                <div class="flex items-center gap-3 mb-4"><div class="w-14 h-14 rounded-xl bg-oro/25 flex items-center justify-center"><i class="fa fa-coins text-oro text-3xl"></i></div>
+                <div><h3 class="font-bold text-lg">Bolsa de Oro</h3><p class="text-xs text-plata">+ 50,000 de oro</p></div></
